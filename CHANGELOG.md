@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.9 — 2026-12-01
+
+- Copy the original YouTube video URL directly below the summary prompt in both the Safari extension and the optional Terminal fallback.
+- Continue extracting available captions when YouTube provides no downloadable video or audio formats.
+
 ## 1.0.8 — 2026-10-17
 
 - Add an optional Safari cookie permission to forward only YouTube login data to the local helper, allowing authenticated subtitle extraction without opening the protected Safari browser-data directory.

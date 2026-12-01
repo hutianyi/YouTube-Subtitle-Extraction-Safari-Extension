@@ -9,10 +9,10 @@ A macOS Safari Web Extension that extracts subtitles from the current YouTube vi
 1. Open a YouTube video in Safari and click the extension button.
 2. On first use, Safari may ask for the optional cookie permission. If you grant it, the extension passes only YouTube-domain cookies from the video's cookie store to the local helper. This lets `yt-dlp` retrieve captions with your existing YouTube login without the helper opening Safari's protected browser-data directory. No video or audio is downloaded.
 3. It selects English manual captions first, then English speech-recognition captions, then Chinese manual/speech-recognition captions. Otherwise it uses available original-language captions. Machine-translated captions are excluded.
-4. The helper copies `这期节目讲了什么` followed by the full transcript to the clipboard.
+4. The helper copies `这期节目讲了什么`, the original YouTube video URL on the next line, then a blank line and the full transcript.
 5. If the original video tab has not changed, it navigates to `https://chatgpt.com/`. Paste with **Command-V** and send the message yourself.
 
-The app and Xcode target retain the name **YouTube 字幕总结**. The extension version is **1.0.8**. See [changes](CHANGELOG.md) and the [privacy details](PRIVACY.md) before granting the new optional permission.
+The app and Xcode target retain the name **YouTube 字幕总结**. The extension version is **1.0.9**. See the [changelog](CHANGELOG.md) and the [privacy details](PRIVACY.md) before granting the optional cookie permission.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ This is a source release. It does not include a signed or notarized app, and an 
 
 ## Optional manual fallback
 
-Automatic extraction is self-contained. A Terminal fallback is optional. The included `Scripts/manual-fallback.command` shares the embedded extractor and its language-selection rules. Review it before use: it explicitly allows `yt-dlp` to read Safari's cookie database if anonymous extraction is blocked. macOS may require separate permission for that access.
+Automatic extraction is self-contained. A Terminal fallback is optional. The included `Scripts/manual-fallback.command` shares the embedded extractor, its language-selection rules, and the clipboard format. Review it before use: it explicitly allows `yt-dlp` to read Safari's cookie database if anonymous extraction is blocked. macOS may require separate permission for that access.
 
 To configure the included script, run this **from the repository root**:
 

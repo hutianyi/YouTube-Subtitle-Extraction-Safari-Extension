@@ -1,12 +1,12 @@
 # YouTube Subtitle Extraction Safari Extension
 
-macOS Safari 插件：提取当前 YouTube 视频字幕，复制“这期节目讲了什么”加字幕全文，再打开 ChatGPT，由你手动粘贴并发送。不需要 OpenAI API Key。
+这个 macOS Safari 插件会提取当前 YouTube 视频的字幕，将提示语、原视频链接和字幕全文复制到剪贴板，再打开 ChatGPT，由你手动粘贴并发送。不需要 OpenAI API Key。
 
 [English](README.md) · [隐私说明](PRIVACY.md) · [MIT 许可证](LICENSE)
 
 ## 安装和启用
 
-当前源码版本为 **1.0.8**，应用和 Xcode 工程仍叫 **YouTube 字幕总结**。当前应用的部署目标是 **macOS 26.5**；需要 **Xcode 26.6 或更新版本**。更早系统尚未验证。更新内容见 [CHANGELOG](CHANGELOG.md)。
+当前源码版本为 **1.0.9**，应用和 Xcode 工程仍叫 **YouTube 字幕总结**。当前应用的部署目标是 **macOS 26.5**，需要 **Xcode 26.6 或更新版本**。更早系统尚未验证。更新内容见 [CHANGELOG](CHANGELOG.md)。
 
 1. 本机需要 `yt-dlp` 和 Python 3。如果已安装 Homebrew，可在任意目录的 Terminal 运行以下命令，安装字幕提取依赖：
 
@@ -28,14 +28,14 @@ macOS Safari 插件：提取当前 YouTube 视频字幕，复制“这期节目�
 1. 在 Safari 打开 YouTube 的具体视频播放页，或 `youtu.be` 视频链接。
 2. 点击扩展按钮，按需允许使用 YouTube 登录状态，等待后台提取。助手通过插件接收登录数据，无需直接读取 Safari 的受保护浏览器目录。
 3. 字幕选择顺序：英语人工字幕、英语音频识别字幕、中文人工字幕、中文音频识别字幕；再选择可用的原语言字幕，不选择机器翻译字幕。
-4. 完整提示词会替换当前剪贴板内容。如果原视频标签页仍停留在同一网址，它会跳转到 `https://chatgpt.com/`。
+4. 完整提示词会替换当前剪贴板内容。第一行是「这期节目讲了什么」，第二行是原视频链接，空一行后接字幕全文。如果原视频标签页仍停留在同一网址，它会跳转到 `https://chatgpt.com/`。
 5. 在 ChatGPT 输入框按 **Command-V**，检查内容后手动发送。插件不读取 ChatGPT 的登录 Cookie、密码或令牌，也不自动提交内容。
 
 如果原标签页已改变，会保留当前网页；此时自行打开 ChatGPT 并粘贴。
 
 ## 可选的手动后备脚本
 
-正常提取使用应用内的脚本。公开版本不绑定任何个人电脑目录；随附的 `Scripts/manual-fallback.command` 是可选的 Terminal 后备，与内置流程共用字幕选择规则。
+正常提取使用应用内的脚本。公开版本不会绑定任何个人电脑目录。随附的 `Scripts/manual-fallback.command` 是可选的 Terminal 后备，与内置流程共用字幕选择规则和剪贴板格式。
 
 请先检查后备脚本：它会在匿名提取被拦截时，明确允许 `yt-dlp` 读取 Safari Cookie 数据库；macOS 可能要求额外的系统访问许可。若决定使用，在**仓库根目录**运行以下命令，将脚本路径保存到本机偏好设置：
 

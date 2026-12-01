@@ -7,6 +7,8 @@ if [[ -z "$VIDEO_URL" ]]; then
   print -n "YouTube video URL: "
   IFS= read -r VIDEO_URL
 fi
+VIDEO_URL="${VIDEO_URL#"${VIDEO_URL%%[![:space:]]*}"}"
+VIDEO_URL="${VIDEO_URL%"${VIDEO_URL##*[![:space:]]}"}"
 
 SCRIPT_ROOT="${0:A:h:h}"
 EXTRACTOR="$SCRIPT_ROOT/Source/YouTube 字幕总结/Resources/SubtitleExtractor.sh"
@@ -26,6 +28,7 @@ fi
 
 if ! {
   print -r -- "这期节目讲了什么"
+  print -r -- "$VIDEO_URL"
   print ""
   /bin/cat "$TEMP_DIR/transcript.txt"
 } | /usr/bin/pbcopy; then

@@ -185,7 +185,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 throw HelperError("字幕提取完成，但结果为空。")
             }
 
-            let completePrompt = "\(defaultPrompt)\n\n\(transcript)"
+            let completePrompt = "\(defaultPrompt)\n\(videoURL)\n\n\(transcript)"
             copyToClipboard(completePrompt)
             NSLog("YouTube 字幕总结：字幕提取成功，共 \(transcript.count) 个字符")
             sendSuccess(jobID: jobID, transcript: transcript)
