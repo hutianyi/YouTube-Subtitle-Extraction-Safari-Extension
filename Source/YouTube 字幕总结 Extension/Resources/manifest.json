@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "YouTube 字幕总结",
   "description": "一键提取当前 YouTube 视频的字幕，优先英语、其次中文，并复制完整总结提示词。",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "permissions": [
     "activeTab",
     "tabs",

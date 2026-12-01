@@ -27,9 +27,18 @@ if ! YTSUB_ALLOW_SAFARI_COOKIE_FALLBACK=1 /bin/zsh "$EXTRACTOR" "$VIDEO_URL" "$T
 fi
 
 if ! {
-  print -r -- "这期节目讲了什么"
+  print -r -- "这期节目讲了什么？"
   print -r -- "$VIDEO_URL"
   print ""
+  /bin/cat <<'PROMPT'
+请根据下方字幕，用中文总结这期节目。按以下顺序输出：
+
+1. 第一行单独放一个可点击的 Markdown 链接，链接文字为「观看原视频」，地址使用上面的完整 YouTube 链接，原样保留所有参数。
+2. 空一行后，开始写节目总结。
+3. 总结写完后空一行，在最后一行原样重复开头的「观看原视频」链接。
+
+字幕全文
+PROMPT
   /bin/cat "$TEMP_DIR/transcript.txt"
 } | /usr/bin/pbcopy; then
   print -u2 -- "Could not copy the transcript to the clipboard."

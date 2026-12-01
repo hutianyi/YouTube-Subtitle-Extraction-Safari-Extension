@@ -3,7 +3,6 @@ import SafariServices
 
 private let safariExtensionBundleIdentifier = "com.example.YouTubeSubtitleExtraction.Extension"
 private let callbackMessageName = "subtitleResult"
-private let defaultPrompt = "这期节目讲了什么"
 private let taskDirectoryURL = URL(
     fileURLWithPath: "/private/tmp/com.example.YouTubeSubtitleExtraction",
     isDirectory: true
@@ -185,7 +184,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 throw HelperError("字幕提取完成，但结果为空。")
             }
 
-            let completePrompt = "\(defaultPrompt)\n\(videoURL)\n\n\(transcript)"
+            let completePrompt = """
+            这期节目讲了什么？
+            \(videoURL)
+
+            请根据下方字幕，用中文总结这期节目。按以下顺序输出：
+
+            1. 第一行单独放一个可点击的 Markdown 链接，链接文字为「观看原视频」，地址使用上面的完整 YouTube 链接，原样保留所有参数。
+            2. 空一行后，开始写节目总结。
+            3. 总结写完后空一行，在最后一行原样重复开头的「观看原视频」链接。
+
+            字幕全文
+            \(transcript)
+            """
             copyToClipboard(completePrompt)
             NSLog("YouTube 字幕总结：字幕提取成功，共 \(transcript.count) 个字符")
             sendSuccess(jobID: jobID, transcript: transcript)

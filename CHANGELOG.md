@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.10 — 2026-12-01
+
+- Ask ChatGPT to put the same clickable link to the original video at both the beginning and the end of its Chinese summary. Safari and the optional Terminal fallback use the same prompt.
+
 ## 1.0.9 — 2026-12-01
 
 - Copy the original YouTube video URL directly below the summary prompt in both the Safari extension and the optional Terminal fallback.
